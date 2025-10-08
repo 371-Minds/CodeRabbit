@@ -1,0 +1,49 @@
+# .coderabbit.yaml
+# Central CodeRabbit AI configuration for the 371-Minds organization.
+# This file provides baseline settings for all repositories.
+# Documentation: https://docs.coderabbit.ai/configuration/central-configuration
+version: 2.0
+
+# Default settings for how pull request summaries and walkthroughs are presented.
+summaries:
+  # Do not collapse the file-by-file walkthrough by default. This is generally useful for most projects.
+  collapse_walkthrough: false
+  # Ensure a high-level summary is always generated.
+  high_level_summary: true
+
+# Default instructions for automatically generating a PR title.
+# Individual repositories can override this with more specific instructions.
+auto_title:
+  instructions: >
+    Generate a concise pull request title using the conventional commit format: `<type>(<scope>): <subject>`.
+    The <type> should be one of: feat, fix, docs, style, refactor, test, chore.
+
+# Default settings for code review behavior.
+reviews:
+  # Automatically trigger reviews on new pull requests.
+  auto_review:
+    enabled: true
+    # Do not review pull requests while they are still in draft status.
+    drafts: false
+  
+  # A "balanced" profile is a great organization-wide default.
+  # Repositories with specific needs can set this to "chill" or "intense".
+  profile: "balanced"
+  
+  # Global paths to exclude from line-by-line reviews to reduce noise across all repos.
+  # CodeRabbit will still use these files for overall context.
+  path_filters:
+    - '!**/dist/**'
+    - '!**/build/**'
+    - '!**/node_modules/**'
+    - '!**/__pycache__/**'
+    - '!**/*.md'
+    - '!package-lock.json'
+    - '!bun.lockb'
+    - '!.nx/cache/**'
+    - '!.pnpm-lock.yaml'
+
+# Default settings for the chat functionality within PR comments.
+chat:
+  # Allow CodeRabbit to automatically reply to mentions and questions by default.
+  auto_reply: true
